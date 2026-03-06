@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur Actual + Forecast</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Simulateur Actual + Forecast</h1>
+      <p>Mini app de simulation avec chiffres imaginés</p>
+    </header>
+
+    <section class="panel">
+      <h2>Paramètres</h2>
+      <div class="grid">
+        <label>
+          Année
+          <select id="year">
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+          </select>
+        </label>
+
+        <label>
+          Dernier mois Actual
+          <select id="lastActualMonth"></select>
+        </label>
+
+        <label>
+          CA de base mensuel (kEUR)
+          <input id="baseRevenue" type="number" value="1200" step="10" />
+        </label>
+
+        <label>
+          Croissance Forecast (%)
+          <input id="forecastGrowth" type="number" value="3" step="0.1" />
+        </label>
+
+        <label>
+          Marge EBITDA (%)
+          <input id="ebitdaMargin" type="number" value="18" step="0.1" />
+        </label>
+
+        <label>
+          Taux Opex (% du CA)
+          <input id="opexRate" type="number" value="9" step="0.1" />
+        </label>
+      </div>
+      <div class="actions">
+        <button id="runBtn">Simuler</button>
+        <button id="resetBtn" class="secondary">Reset fictif</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Résultats mensuels (kEUR)</h2>
+      <table id="resultTable">
+        <thead>
+          <tr>
+            <th>Mois</th>
+            <th>Type</th>
+            <th>CA</th>
+            <th>EBITDA</th>
+            <th>Opex</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <th colspan="2">Total annuel</th>
+            <th id="totalRevenue">0</th>
+            <th id="totalEbitda">0</th>
+            <th id="totalOpex">0</th>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
